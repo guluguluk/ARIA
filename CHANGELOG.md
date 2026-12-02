@@ -2,6 +2,12 @@
 
 Development history for ARIA, organized by version.
 
+## Unreleased
+
+### Calculator
+
+- Fixed `calculate` so `^` works as documented for exponentiation. `calculate sqrt(16) + 2^3` now returns `12` ([#46](https://github.com/guluguluk/ARIA/issues/46)).
+
 ## v7.0.0 - Oracle (2026-11-13)
 
 ### Exa Live Search
