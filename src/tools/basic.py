@@ -182,7 +182,8 @@ def _preprocess_expression(expression: str) -> str:
     for i, sci_val in enumerate(sci_notations):
         processed = processed.replace(f"__SCI_{i}__", sci_val)
 
-    return processed
+    # Normalize caret exponentiation before parsing so it shares ** precedence and limits.
+    return processed.replace("^", "**")
 
 def calculator_tool(expression: str) -> Union[int, float]:
     """Safely calculate a basic math expression using AST parsing."""

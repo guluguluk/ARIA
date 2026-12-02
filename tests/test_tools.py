@@ -197,6 +197,22 @@ class TestBasicTools(unittest.TestCase):
         self.assertTrue(res["success"])
         self.assertAlmostEqual(res["result"], 5.0 + 3.141592653589793)
 
+    def test_calculator_tool_caret_exponentiation(self):
+        for expression, expected in (
+            ("sqrt(16) + 2^3", 12.0),
+            ("2 * 3^2", 18),
+            ("2^3**2", 512),
+            ("2^-3", 0.125),
+        ):
+            with self.subTest(expression=expression):
+                self.assertEqual(calculator_tool(expression), expected)
+
+    def test_calculator_tool_exponent_limit(self):
+        for expression in ("2^11", "2^-11", "2**11"):
+            with self.subTest(expression=expression):
+                with self.assertRaisesRegex(ValueError, "Exponentiation is limited"):
+                    calculator_tool(expression)
+
     def test_calculator_tool_invalid_functions_and_constants(self):
         res = self.dispatcher.dispatch("calculator_tool", {"expression": "unknown_func(5)"})
         self.assertFalse(res["success"])
