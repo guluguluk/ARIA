@@ -2,7 +2,7 @@
 
 Development history for ARIA, organized by version.
 
-## Unreleased
+## v7.0.1 - Oracle (2026-12-02)
 
 ### Calculator
 

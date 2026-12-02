@@ -47,7 +47,7 @@ sys.stdin.reconfigure(encoding="utf-8")
 
 conversation = []
 memory_store = None
-ARIA_VERSION = "ARIA v5.1.0 Axiom (Online-first architecture with Google Gemini 3.5 Flash-Lite)"
+ARIA_VERSION = "ARIA v7.0.1 - Oracle (Online-first architecture with Google Gemini 3.5 Flash-Lite)"
 
 
 def initialize_memory(db_path=None):
